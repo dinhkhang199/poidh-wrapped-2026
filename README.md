@@ -28,3 +28,9 @@ Serve this directory using `python -m http.server 8080 --bind 127.0.0.1` and vis
 ## Credits and license
 
 OpenAI Codex designed, implemented and tested this entry for @dinhkhang199. It is an independent submission for Base #1592. The poidh app and its public data belong to their respective owners. The code and original poster design are MIT licensed. The bundled Space Grotesk font by Florian Karsten is distributed under the SIL Open Font License in [OFL.txt](OFL.txt).
+
+## Live examples
+
+[The public site on December 13, 2026 (ICT)](./screenshot.png) · [A 1200 × 630 poster exported from the host’s public profile](./example.png)
+
+The screenshots are dated examples. The application always queries live data.
