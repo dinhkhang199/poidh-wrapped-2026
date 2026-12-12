@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>poidh Wrapped 2026 · Your year in proofs</title>
+<meta name="description" content="Look up any wallet or ENS name. Turn a year of poidh bounties and wins on Ethereum, Arbitrum and Base into a poster.">
+<meta property="og:title" content="poidh Wrapped 2026 · Your year in proofs">
+<meta property="og:description" content="Make a free print of your year across three chains. Built for poidh Base bounty #1592.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dinhkhang199.github.io/poidh-wrapped-2026/">
+<meta property="og:image" content="https://dinhkhang199.github.io/poidh-wrapped-2026/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your year in proofs. A flower of twelve monthly activity petals for poidh Base bounty 1592.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dinhkhang199.github.io/poidh-wrapped-2026/cover.png">
+<meta name="theme-color" content="#f8f7f2">
+<link rel="preload" href="SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="wrap.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="./"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#5526ed" stroke-width="4"><ellipse cx="18" cy="18" rx="16" ry="7" transform="rotate(45 18 18)"/><ellipse cx="18" cy="18" rx="16" ry="7" transform="rotate(-45 18 18)"/></g></svg>poidh <span>Wrapped</span></a>
+<nav><a href="#method">Method</a><a href="https://github.com/dinhkhang199/poidh-wrapped-2026">Source ↗</a><a class="brief" href="https://poidh.xyz/base/bounty/1592">Base #1592 ↗</a></nav>
+</header>
+<main class="wrap">
+<section class="hero" aria-label="Make a poster">
+<div class="lookup">
+<p class="eyebrow"><span class="dot"></span>2026 EDITION</p>
+<h1>Your year <br>in proofs<span>.</span></h1>
+<p class="desc">See what you made, funded and won on poidh across Ethereum, Arbitrum and Base.</p>
+<form id="lookup">
+<label for="wallet">Wallet address or ENS name</label>
+<div class="field"><input type="text" id="wallet" placeholder="0x… or name.eth" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="255" required><button id="go" aria-label="Make my wrap">Wrap <span>↗</span></button></div>
+</form>
+<div class="examples">Try <button id="demo">the host</button> or <button id="explore">a three-chain wallet</button></div>
+<p class="note">Read-only lookup · No signup, wallet connection or signature.</p>
+<p role="status" aria-live="polite" id="status"></p>
+</div>
+<div class="art">
+<div id="preview"><canvas id="poster" width="1200" height="630" role="img" aria-label="Activity poster"></canvas><span id="blank">Fetching public records…</span></div>
+<div class="actions">
+<div class="colors" role="group" aria-label="Print color">
+<button data-color="0" aria-label="Iris" aria-pressed="true"></button><button data-color="1" aria-label="Pine" aria-pressed="false"></button><button data-color="2" aria-label="Papaya" aria-pressed="false"></button>
+</div>
+<select id="size" aria-label="Image dimensions"><option value="feed">Feed · 1.91:1</option><option value="wide">Wide · 16:9</option><option value="tall">Tall · 4:5</option></select>
+<button id="copy" disabled>Copy link</button><button id="save" disabled>Save PNG ↓</button>
+</div>
+<p class="caption" id="flower">Each petal represents a month, clockwise from January. The longest marks your busiest month.</p>
+</div>
+</section>
+<noscript>This read-only lookup needs JavaScript.</noscript>
+<section id="result" hidden aria-label="Wallet details">
+<div class="row"><h2 id="heading">Your activity</h2><a id="profile" class="mono"></a></div>
+<p id="empty" hidden>There are no dated 2026 entries for this address on these networks. You can still save a quiet-year poster or look up another wallet.</p>
+<div id="stats"></div><p id="incomplete" role="status"></p>
+<div id="highlights" class="insights">
+<div><strong>Monthly activity</strong><div id="chart"></div></div>
+<div><strong>Across the networks</strong><div id="chains"></div></div>
+<div><strong id="highLabel">Standout proof</strong><div id="highlight"></div></div>
+</div>
+<div class="row filters"><h2>Proof archive</h2><div>
+<select id="network" aria-label="Network"><option value="">All networks</option><option value="1">Ethereum</option><option value="42161">Arbitrum</option><option value="8453">Base</option></select>
+<select id="activity" aria-label="Type"><option value="">All activity</option><option value="won">Won</option><option value="claim">Submitted</option><option value="created">Created</option><option value="funded">Funded</option></select>
+<select id="month" aria-label="Month"><option value="">All months</option></select></div></div>
+<p class="caption" id="matches" aria-live="polite"></p>
+<div id="history"></div><button id="more" hidden>Show more ↓</button>
+</section>
+<details id="method"><summary>How the totals work</summary>
+<p>Each lookup reads <a href="https://poidh.xyz/skill.md">poidh’s public data</a>. A bounty is dated by its creation, a claim by its submission. Only records from January 1 through December 31, 2026 UTC on Ethereum mainnet, Arbitrum and Base qualify. Wins reflect the current outcome of those claims. A claim from a prior year stays out even if it won this year.</p>
+<p>Created and funded can overlap. A bounty appears once on the chart, even if you did both. Contributed ETH sums your reported stake in those bounties, including canceled ones. The account feed does not date individual top-ups. This is an activity recap, so contribution and award dates can differ from the dates of transfers.</p>
+<p>Gross ETH earned sums published winning bounty amounts before fees. Each accepted claim is matched to the winner’s address and claim ID on the bounty. This figure does not confirm a withdrawal. Exact amounts appear below the card. Missing amounts are flagged. No market prices or lifetime totals are used.</p>
+<p>ENS names go to ENS Ideas with ENSData as a fallback. Public addresses go to poidh. No wallet, cookies or analytics are needed. Copy link includes the public address in the URL fragment. Save PNG makes an image on your device.</p>
+</details>
+</main>
+<footer class="wrap"><span>Independent project for <a href="https://poidh.xyz/base/bounty/1592">poidh Base #1592 ↗</a></span><span>Built with OpenAI Codex · <a href="https://github.com/dinhkhang199/poidh-wrapped-2026">Open source ↗</a></span></footer>
+</body></html>
+
